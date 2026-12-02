@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LED Pixel Mapper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>LED Pixel Mapper</h1>
+    <div class="actions">
+      <button id="exportBtn" type="button">Export JSON</button>
+      <button id="exportPresetBtn" type="button">Export Resolume Preset</button>
+      <button id="clearBtn" type="button">Wissen</button>
+    </div>
+  </header>
+  <main>
+    <aside id="toolbar" class="panel">
+      <h2>Tools</h2>
+      <button type="button class="tool active" data-tool="select">Selecteren</button>
+      <button type="button" class="tool" data-tool="rect">Rechthoek</button>
+      <button type="button" class="tool" data-tool="circle">Cirkel</button>
+      <button type="button" class="tool" data-tool="line">Lijn</button>
+      <button type="button" class="tool" data-tool="freehand">Vrij</button>
+    </aside>
+    <section id="stage" class="panel canvas-panel">
+      <canvas id="canvas"></canvas>
+    </section>
+    <aside id="inspector" class="panel">
+      <h2>Inspector</h2>
+      <div id="shapeEditor"></div>
+      <h2>Pixel mapping</h2>
+      <div id="mappingEditor"></div>
+      <h2>DMX</h2>
+      <div id="dmxEditor"></div>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
