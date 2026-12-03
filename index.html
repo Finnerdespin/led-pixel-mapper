@@ -18,7 +18,8 @@
   <main>
     <aside id="toolbar" class="panel">
       <h2>Tools</h2>
-      <button type="button class="tool active" data-tool="select">Selecteren</button>
+      <button type="button" class="tool active" data-tool="select">Selecteren</button>
+      <button type="button" class="tool" data-tool="hand">Hand</button>
       <button type="button" class="tool" data-tool="rect">Rechthoek</button>
       <button type="button" class="tool" data-tool="circle">Cirkel</button>
       <button type="button" class="tool" data-tool="line">Lijn</button>
@@ -28,6 +29,21 @@
       <canvas id="canvas"></canvas>
     </section>
     <aside id="inspector" class="panel">
+      <h2>Workflow</h2>
+      <div class="field-row">
+        <button type="button" id="undoBtn">Undo</button>
+        <button type="button" id="redoBtn">Redo</button>
+      </div>
+      <div class="field-row">
+        <button type="button" id="dupBtn">Dupliceren</button>
+        <button type="button" id="saveBtn">Opslaan</button>
+        <button type="button" id="openBtn">Openen</button>
+      </div>
+      <div class="field-row">
+        <button type="button" id="zoomInBtn">Zoom in</button>
+        <button type="button" id="zoomOutBtn">Zoom uit</button>
+        <button type="button" id="zoomResetBtn">Reset</button>
+      </div>
       <h2>Inspector</h2>
       <div id="shapeEditor"></div>
       <h2>Pixel mapping</h2>
