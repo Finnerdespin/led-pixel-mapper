@@ -3,53 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LED Pixel Mapper</title>
+  <title>LED Pixel Mapper 2.0</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>LED Pixel Mapper</h1>
+    <div class="brand">
+      <h1>LED Pixel Mapper <span class="badge">2.0</span></h1>
+      <span id="status" class="status"></span>
+    </div>
     <div class="actions">
+      <button id="saveBtn" type="button">Opslaan</button>
+      <button id="openBtn" type="button">Openen</button>
       <button id="exportBtn" type="button">Export JSON</button>
-      <button id="exportPresetBtn" type="button">Export Resolume Preset</button>
-      <button id="clearBtn" type="button">Wissen</button>
+      <button id="exportPresetBtn" type="button" class="primary">Export Resolume Preset</button>
+      <button id="clearBtn" type="button" class="danger">Wissen</button>
     </div>
   </header>
   <main>
     <aside id="toolbar" class="panel">
       <h2>Tools</h2>
-      <button type="button" class="tool active" data-tool="select">Selecteren</button>
-      <button type="button" class="tool" data-tool="hand">Hand</button>
-      <button type="button" class="tool" data-tool="rect">Rechthoek</button>
-      <button type="button" class="tool" data-tool="circle">Cirkel</button>
-      <button type="button" class="tool" data-tool="line">Lijn</button>
-      <button type="button" class="tool" data-tool="freehand">Vrij</button>
+      <button type="button" class="tool active" data-tool="select">Selecteren (V)</button>
+      <button type="button" class="tool" data-tool="hand">Hand / Pan (H)</button>
+      <div class="sep"></div>
+      <button type="button" class="tool" data-tool="rect">Rechthoek (R)</button>
+      <button type="button" class="tool" data-tool="circle">Cirkel (C)</button>
+      <button type="button" class="tool" data-tool="line">Lijn (L)</button>
+      <button type="button" class="tool" data-tool="freehand">Vrije vorm (F)</button>
+      <div class="sep"></div>
+      <h2>Weergave</h2>
+      <button type="button" id="zoomInBtn">Zoom +</button>
+      <button type="button" id="zoomOutBtn">Zoom -</button>
+      <button type="button" id="zoomResetBtn">Reset view</button>
+      <button type="button" id="fitBtn">Pas in beeld</button>
+      <button type="button" id="toggleLabelsBtn">Labels aan/uit</button>
+      <button type="button" id="toggleDmxBtn">DMX-labels aan/uit</button>
+      <p class="hint">Ctrl+Z undo<br>Ctrl+Y redo<br>Delete verwijderen<br>Ctrl+D dupliceren<br>Scroll = zoom<br>Sleep met Hand = pan</p>
     </aside>
-    <section id="stage" class="panel canvas-panel">
-      <canvas id="canvas"></canvas>
+
+    <section id="stageWrap" class="panel canvas-panel">
+      <div class="stage-top">
+        <span class="muted">Canvas (logisch 1000×600). Teken vormen, selecteer om te bewerken. Pixel 1 = groene markering.</span>
+      </div>
+      <div id="stage" class="stage">
+        <canvas id="canvas"></canvas>
+      </div>
     </section>
+
     <aside id="inspector" class="panel">
-      <h2>Workflow</h2>
-      <div class="field-row">
-        <button type="button" id="undoBtn">Undo</button>
-        <button type="button" id="redoBtn">Redo</button>
+      <div class="section">
+        <div class="section-head">
+          <h2>Vormen</h2>
+          <div class="field-row">
+            <button type="button" id="undoBtn" class="small">Undo</button>
+            <button type="button" id="redoBtn" class="small">Redo</button>
+            <button type="button" id="dupBtn" class="small">Dupliceer</button>
+          </div>
+        </div>
+        <div id="shapeList" class="shape-list"></div>
       </div>
-      <div class="field-row">
-        <button type="button" id="dupBtn">Dupliceren</button>
-        <button type="button" id="saveBtn">Opslaan</button>
-        <button type="button" id="openBtn">Openen</button>
+
+      <div class="section">
+        <h2>Eigenschappen</h2>
+        <div id="shapeEditor"></div>
       </div>
-      <div class="field-row">
-        <button type="button" id="zoomInBtn">Zoom in</button>
-        <button type="button" id="zoomOutBtn">Zoom uit</button>
-        <button type="button" id="zoomResetBtn">Reset</button>
+
+      <div class="section">
+        <h2>Pixel mapping</h2>
+        <div id="mappingEditor"></div>
       </div>
-      <h2>Inspector</h2>
-      <div id="shapeEditor"></div>
-      <h2>Pixel mapping</h2>
-      <div id="mappingEditor"></div>
-      <h2>DMX</h2>
-      <div id="dmxEditor"></div>
+
+      <div class="section">
+        <h2>DMX patch</h2>
+        <div id="dmxEditor"></div>
+        <div id="overlapInfo" class="overlap"></div>
+      </div>
+
+      <div class="section muted small-note">
+        <strong>Resolume</strong>: exporteert een XML preset (Lumiverse/fixture-structuur). Valideer de export tegen een handmatig gemaakte Advanced Output preset in Resolume voordat je live gaat.
+      </div>
     </aside>
   </main>
   <script src="app.js"></script>
